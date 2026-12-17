@@ -1,0 +1,28 @@
+diff --git a/ScoreBook/app/src/main/java/com/scorebook/android/MainActivity.java b/ScoreBook/app/src/main/java/com/scorebook/android/MainActivity.java
+--- a/ScoreBook/app/src/main/java/com/scorebook/android/MainActivity.java
++++ b/ScoreBook/app/src/main/java/com/scorebook/android/MainActivity.java
+@@ -13,6 +13,7 @@ import android.graphics.Paint;
+ import android.graphics.Path;
+ import android.graphics.PointF;
+ import android.graphics.RectF;
++import android.graphics.Typeface;
+ import android.graphics.pdf.PdfDocument;
+ import android.graphics.pdf.PdfRenderer;
+ import android.net.Uri;
+@@ -220,7 +221,7 @@ public class MainActivity extends Activity {
+ 
+         TextView brand = text("♫  ScoreBook", 20, Color.WHITE);
+-        brand.setTypeface(null, 1);
++        brand.setTypeface(null, Typeface.BOLD);
+         toolbar.addView(brand, new LinearLayout.LayoutParams(0, -1, 1));
+         toolbar.addView(button("Biblioteca", this::showLibrary));
+         toolbar.addView(button("Setlists", this::showSetlist));
+@@ -840,7 +841,7 @@ public class MainActivity extends Activity {
+         base("Setlist • " + selected.entries.size() + " páginas");
+ 
+         TextView heading = text(selected.name, 19, Color.WHITE);
+-        heading.setTypeface(null, 1);
++        heading.setTypeface(null, Typeface.BOLD);
+         content.addView(heading, new LinearLayout.LayoutParams(-1, dp(36)));
+ 
+         HorizontalScrollView actionsScroll = new HorizontalScrollView(this);
