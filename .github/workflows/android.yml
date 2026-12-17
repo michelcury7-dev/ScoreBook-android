@@ -26,7 +26,9 @@ jobs:
         run: unzip -q ScoreBook-Android-0.2.1-source.zip
 
       - name: Apply source lint fixes
-        run: git apply fixes/scorebook-lint.patch
+        run: |
+          sed -i 's/brand.setTypeface(null, 1);/brand.setTypeface(null, android.graphics.Typeface.BOLD);/' ScoreBook/app/src/main/java/com/scorebook/android/MainActivity.java
+          sed -i 's/heading.setTypeface(null, 1);/heading.setTypeface(null, android.graphics.Typeface.BOLD);/' ScoreBook/app/src/main/java/com/scorebook/android/MainActivity.java
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
